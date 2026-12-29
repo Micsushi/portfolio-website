@@ -87,25 +87,22 @@ function About() {
             autoPlay={true}
             interval={5000}
             className="full-width-slider"
-            renderIndicator={(onClickHandler, isSelected, index, label) => {
-              return (
-                <li
+            renderIndicator={(onClickHandler, isSelected, index) => (
+              <li key={index}>
+                <button
+                  type="button"
                   className={`dot ${isSelected ? 'selected' : ''}`}
                   onClick={onClickHandler}
-                  onKeyDown={onClickHandler}
-                  value={index}
-                  key={index}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${label} ${index + 1}`}
+                  aria-current={isSelected ? 'true' : undefined}
+                  aria-label={`Show slide ${index + 1}`}
                 />
-              );
-            }}
+              </li>
+            )}
             renderArrowPrev={(onClickHandler, hasPrev, label) => (
               <button
                 type="button"
                 onClick={onClickHandler}
-                title={label}
+                aria-label={label}
                 className="slider-arrow prev"
               >
                 &lt;
@@ -115,7 +112,7 @@ function About() {
               <button
                 type="button"
                 onClick={onClickHandler}
-                title={label}
+                aria-label={label}
                 className="slider-arrow next"
               >
                 &gt;

@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "codex/app-readiness": false } },
   "headers": [
     {
       "source": "/(.*)",
