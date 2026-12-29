@@ -50,6 +50,7 @@ function Main() {
         <video
           ref={videoRef}
           className="video-background"
+          aria-hidden="true"
           autoPlay={!isIOS}
           muted
           playsInline
@@ -71,15 +72,15 @@ function Main() {
         </video>
 
         <div className="image-wrapper">
-          <img className="animate__animated animate__lightSpeedInLeft" src={selfie} alt="Avatar" />
+          <img className="animate__animated animate__lightSpeedInLeft" src={selfie} alt="Michael Shi" />
         </div>
         <div className="content">
           <h1 className="name animate__animated animate__lightSpeedInRight">Michael Shi</h1>
           <p className="title animate__animated animate__lightSpeedInRight">Full Stack Developer</p>
           <div className="title-container">
             <div className="social_icons">
-              <a className="git-icon" href="https://github.com/micsushi" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-              <a className="linkedin-icon" href="https://www.linkedin.com/in/wjshi/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
+              <a className="git-icon" href="https://github.com/micsushi" aria-label="GitHub" target="_blank" rel="noreferrer"><GitHubIcon/></a>
+              <a className="linkedin-icon" href="https://www.linkedin.com/in/wjshi/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
               <a className="resume-icon" href="/Michael_Shi_Resume.pdf" download="Michael_Shi_Resume.pdf">
                 <DownloadIcon/>
                 <span>Resume</span>

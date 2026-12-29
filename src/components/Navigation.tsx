@@ -182,8 +182,9 @@ function Navigation({ parentToChild, modeChange }: any) {
         }}>
           <IconButton
             color="inherit"
-            aria-label="open drawer"
-            edge="start"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             onClick={handleDrawerToggle}
             sx={{ 
               display: { sm: 'none' },
@@ -203,11 +204,14 @@ function Navigation({ parentToChild, modeChange }: any) {
               alignItems: 'center'
             }}
           >
-            {mode === 'dark' ? (
-              <LightModeIcon onClick={() => modeChange()} />
-            ) : (
-              <DarkModeIcon onClick={() => modeChange()} />
-            )}
+            <IconButton
+              color="inherit"
+              aria-label="Dark theme"
+              aria-pressed={mode === 'dark'}
+              onClick={modeChange}
+            >
+              {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
+            </IconButton>
           </Box>
 
           <Box sx={{ 
@@ -234,8 +238,8 @@ function Navigation({ parentToChild, modeChange }: any) {
           }}>
             <IconButton
               color="inherit"
-              aria-label="toggle sound"
-              edge="end"
+              aria-label="Sound"
+              aria-pressed={soundEnabled}
               onClick={toggleSound}
             >
               {soundEnabled ? <VolumeUpIcon /> : <VolumeOffIcon />}
@@ -248,6 +252,7 @@ function Navigation({ parentToChild, modeChange }: any) {
           variant="temporary"
           open={mobileOpen}
           onClose={handleDrawerToggle}
+          PaperProps={{ id: 'mobile-navigation' }}
           ModalProps={{
             keepMounted: true,
           }}

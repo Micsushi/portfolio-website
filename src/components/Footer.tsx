@@ -6,8 +6,8 @@ function Footer() {
   return (
     <footer>
       <div className='social_icons'>
-        <a href="https://github.com/micsushi" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-        <a href="https://www.linkedin.com/in/wjshi/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
+        <a href="https://github.com/micsushi" aria-label="GitHub" target="_blank" rel="noreferrer"><GitHubIcon/></a>
+        <a href="https://www.linkedin.com/in/wjshi/" aria-label="LinkedIn" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
       </div>
     </footer>
   );

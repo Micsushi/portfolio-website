@@ -60,6 +60,11 @@
 
 /* Navigation items */
 .navigation-bar {
+  .theme-toggle-container .MuiIconButton-root {
+    min-height: 32px;
+    padding: 0;
+  }
+
   .MuiSvgIcon-root {
     font-size: 1.5rem; 
     transition: all 0.3s ease;

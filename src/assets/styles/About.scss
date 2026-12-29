@@ -179,8 +179,15 @@
     padding: 15px 0;
     margin: 0;
     bottom: 10px;
+
+    li {
+      display: flex;
+      align-items: center;
+    }
     
     .dot {
+      border: 0;
+      padding: 0;
       width: 15px;
       height: 15px;
       margin: 0 5px;
@@ -188,6 +195,11 @@
       background: rgba(0, 0, 0, 1);
       transition: all 0.3s ease;
       box-shadow: none;
+
+      &:focus-visible {
+        opacity: 1;
+        box-shadow: inset 0 0 0 4px #171729;
+      }
       
       &.selected {
         background: #544eef;
