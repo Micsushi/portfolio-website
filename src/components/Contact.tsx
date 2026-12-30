@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm, Controller, SubmitHandler } from 'react-hook-form';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
@@ -14,12 +14,16 @@ interface IFormInputs {
   website: string;
 }
 
+const submissionInterval = 30_000;
+const lastAttemptKey = 'portfolio.contact.lastAttemptAt';
+let lastSubmitAt = -Infinity;
+let deliveryPending = false;
+
 function Contact() {
   const { control, handleSubmit, register, reset, formState: { isSubmitting } } = useForm<IFormInputs>({
     defaultValues: { name: '', contact: '', message: '', website: '' },
   });
   const [notification, setNotification] = useState<string | null>(null);
-  const lastSubmitAt = useRef(0);
 
   const onSubmit: SubmitHandler<IFormInputs> = async (data) => {
     // Honeypot: real users never see or fill this field. Silently discard bots.
@@ -28,11 +32,25 @@ function Contact() {
       return;
     }
     const now = Date.now();
-    if (now - lastSubmitAt.current < 30_000) {
+    let storedAttemptCoolingDown = false;
+    try {
+      const storedAttempt = Number(window.sessionStorage.getItem(lastAttemptKey) ?? NaN);
+      const storedAttemptAge = now - storedAttempt;
+      storedAttemptCoolingDown = storedAttemptAge >= 0 && storedAttemptAge < submissionInterval;
+    } catch {
+      // The in-memory cooldown still applies when session storage is unavailable.
+    }
+    if (deliveryPending || storedAttemptCoolingDown || now - lastSubmitAt < submissionInterval) {
       setNotification('Please wait a moment before sending another message.');
       return;
     }
-    lastSubmitAt.current = now;
+    lastSubmitAt = now;
+    deliveryPending = true;
+    try {
+      window.sessionStorage.setItem(lastAttemptKey, String(now));
+    } catch {
+      // The attempt has already been recorded in memory.
+    }
     const emailData = {
       name: data.name.trim(),
       contact: data.contact.trim(),
@@ -51,6 +69,8 @@ function Contact() {
     } catch (err) {
       console.error('Contact form submission failed', err);
       setNotification('Failed to send your message. Please try again.');
+    } finally {
+      deliveryPending = false;
     }
   };
 
